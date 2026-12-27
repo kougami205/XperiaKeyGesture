@@ -1,20 +1,27 @@
-# Xperia Key & Gesture — SOV36 prototype 0.3.0
+# XperiaKeyGesture 0.3.2 — Camera Key Wheel
 
-Target: Sony Xperia XZ1 SOV36, Android 9 (API 28). No root or bootloader unlock required.
+Prototype app for Sony Xperia XZ1 SOV36 / Android 9.
 
-## New in 0.3.0
-- Adds a visible iPhone-style horizontal home indicator near the bottom edge.
-- Quick upward swipe on the indicator performs Home.
-- Swipe upward and hold briefly opens Android Recents.
-- Horizontal swipe on the indicator attempts to switch to an app seen recently by the Accessibility Service, with a directional slide animation.
-- Keeps left/right edge swipe for Back.
+## Features
+- Existing iPhone-style bottom home-indicator and edge Back gestures are retained.
+- AccessibilityService requests physical key event filtering.
+- Short press of `KEYCODE_CAMERA` (27) launches the still-camera intent.
+- Holding `KEYCODE_CAMERA` for 650 ms opens a radial task wheel.
+- Wheel actions: Back, Home, Recents, Screenshot, Camera, Music.
+- `KEYCODE_FOCUS` (80), when reported by the device, is recorded for diagnostics but not consumed.
+- Main screen includes a manual wheel test and a last-key-event diagnostic.
 
-## Important limitations
-- The app does not replace Sony's system navigation bar or Android's Recents UI. The long upward hold opens the native Android Recents screen.
-- Horizontal app switching uses package names observed through Accessibility window-state events and launches the app's main activity. It may not restore every app's exact previous screen/state, and some apps may not be launchable this way.
-- App switching requires the Accessibility Service to be enabled. The overlay requires "Display over other apps" permission.
-- The physical camera shutter key is still not mapped to a wheel in this build.
-- This is a prototype debug APK, not a signed Play Store release. Test on-device; behavior may differ with Sony firmware.
+## Important hardware limitation
+Sony firmware can route the shutter key directly to the camera/system instead of delivering `KEYCODE_CAMERA` to AccessibilityService. This app cannot bypass that firmware policy without privileged/system integration. The diagnostic on the main screen is provided to verify whether the XZ1 actually sends the key event to this service. If no `KEYCODE_CAMERA` event is recorded after enabling Accessibility and pressing the physical shutter button, this trigger will not work through the public Accessibility API on that firmware build.
+
+## Permissions and setup
+1. Install the debug APK.
+2. Enable `Xperia Key & Gesture` in Android Accessibility settings.
+3. Grant Display over other apps only if you use the existing bottom/edge gesture overlay. The camera wheel itself uses the Accessibility overlay window type.
+4. Open the app and press **THỬ BÁNH XE TÁC VỤ** to test the wheel independently of the hardware key.
+5. Press the physical camera key briefly (camera opens) or hold it for about 0.65 seconds (wheel should appear), then check **Làm mới trạng thái nút camera**.
 
 ## Build
-Use JDK 17 and Gradle 8.7; run `gradle assembleDebug`. The repository workflow uploads `app-debug.apk` as a GitHub Actions artifact.
+The repository workflow runs `gradle assembleDebug` with JDK 17 and Gradle 8.7. Keep the repository's `.github/workflows/android.yml` at repository root. This ZIP contains the project folder contents only.
+
+This is an unsigned debug APK for testing. It does not root the phone, unlock the bootloader, or modify Sony firmware. The source has not been compiled or tested on the handset by the author of this package; GitHub Actions and physical-device testing are still required.
