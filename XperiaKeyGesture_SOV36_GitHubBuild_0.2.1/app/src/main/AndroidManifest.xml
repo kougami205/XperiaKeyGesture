@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.CAMERA" />
     <application android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:label="Xperia Key & Gesture" android:allowBackup="false">
+        android:label="Xperia Key &amp; Gesture" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
