@@ -1,17 +1,20 @@
-# XperiaKeyGesture — SOV36 experimental scaffold 0.2.1
+# Xperia Key & Gesture — SOV36 prototype 0.3.0
 
 Target: Sony Xperia XZ1 SOV36, Android 9 (API 28). No root or bootloader unlock required.
 
-## Build with GitHub Actions
-
-1. Push this project to the `main` branch of your GitHub repository.
-2. Open the **Actions** tab and select **Build Android APK**.
-3. When the run completes successfully, open the run and download the artifact named `XperiaKeyGesture-debug-apk`.
-
-The workflow uses Java 17 and Gradle 8.7 and runs `gradle assembleDebug`.
+## New in 0.3.0
+- Adds a visible iPhone-style horizontal home indicator near the bottom edge.
+- Quick upward swipe on the indicator performs Home.
+- Swipe upward and hold briefly opens Android Recents.
+- Horizontal swipe on the indicator attempts to switch to an app seen recently by the Accessibility Service, with a directional slide animation.
+- Keeps left/right edge swipe for Back.
 
 ## Important limitations
+- The app does not replace Sony's system navigation bar or Android's Recents UI. The long upward hold opens the native Android Recents screen.
+- Horizontal app switching uses package names observed through Accessibility window-state events and launches the app's main activity. It may not restore every app's exact previous screen/state, and some apps may not be launchable this way.
+- App switching requires the Accessibility Service to be enabled. The overlay requires "Display over other apps" permission.
+- The physical camera shutter key is still not mapped to a wheel in this build.
+- This is a prototype debug APK, not a signed Play Store release. Test on-device; behavior may differ with Sony firmware.
 
-This is an experimental scaffold, not a finished or device-validated app. It includes an AccessibilityService with Back/Home/Recents global actions, setup UI, and experimental overlay touch zones. The physical camera key is diagnostic only and is not remapped. Android 9 has no public global action for direct previous-app switching.
-
-Enable the Accessibility service and grant overlay permission manually. Test with care: overlay touch zones may conflict with app/system gestures. Stop the overlay from the app if it interferes with normal operation.
+## Build
+Use JDK 17 and Gradle 8.7; run `gradle assembleDebug`. The repository workflow uploads `app-debug.apk` as a GitHub Actions artifact.
